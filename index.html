@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎧 IELTS Listening Simulation • Gen. Dan Caine • First Job</title>
+  <style>
+    /* ----- RESET & GLOBAL (same style as model) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: linear-gradient(135deg, #f0f4f8 0%, #cfdfed 100%); color: #1e2a3e; line-height: 1.6; padding: 20px; min-height: 100vh; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { color: #1e466e; margin-bottom: 10px; font-size: 2.1rem; }
+    .description { color: #2c5282; font-size: 1rem; margin-bottom: 12px; }
+
+    /* AUDIO SECTION — smaller video */
+    .audio-section { background: #e1f0fa; padding: 18px; border-radius: 14px; margin-bottom: 20px; border: 1px solid #90cdf4; }
+    .audio-section p { font-weight: 700; margin-bottom: 12px; color: #2b6cb0; }
+    audio, video { width: 100%; max-width: 720px; max-height: 340px; border-radius: 12px; outline: none; background: #000; display: block; margin: 0 auto; }
+    .vmi-info { background: #f0f7ff; padding: 14px 18px; border-radius: 14px; margin-top: 16px; border-left: 6px solid #1e466e; font-size: 0.92rem; }
+    .vmi-info strong { color: #1e466e; }
+    .vmi-info a { color: #1e466e; font-weight: 600; text-decoration: none; border-bottom: 1px dotted #2c7da0; }
+    .vmi-info a:hover { border-bottom: 2px solid #1e466e; }
+
+    /* IELTS Tips Panel */
+    .ielts-tips-panel { background: #fef9e6; border-left: 8px solid #e67e22; padding: 16px 20px; border-radius: 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+    .tip-card { flex: 1; min-width: 200px; background: #ffffffcc; border-radius: 20px; padding: 12px; backdrop-filter: blur(2px); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .tip-card h4 { color: #c4450c; margin-bottom: 8px; font-size: 1rem; border-bottom: 1px solid #ffd89a; display: inline-block; }
+    .tip-card p { font-size: 0.85rem; color: #2d3748; }
+    .badge { background: #2c7da0; color: white; border-radius: 30px; padding: 2px 10px; font-size: 0.7rem; font-weight: bold; display: inline-block; margin-bottom: 6px; }
+
+    /* TRANSCRIPT TOGGLE — bilingual layout like 1.png */
+    .toggle-reading { margin: 0 auto 18px auto; display: block; background: #2c7da0; color: white; padding: 10px 24px; border-radius: 40px; cursor: pointer; border: none; font-weight: 700; width: fit-content; transition: 0.2s; }
+    .toggle-reading:hover { background: #1f5e7e; transform: scale(1.01); }
+    .reading-text { background: white; border-radius: 12px; padding: 18px; margin-bottom: 18px; border-left: 6px solid #2c7da0; display: none; max-height: 600px; overflow-y: auto; }
+    .reading-text.show { display: block; }
+    .reading-text h2 { color: #2c7da0; margin-bottom: 12px; font-size: 1.4rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .speaker-block { background: #f9fafc; margin: 16px 0; padding: 14px; border-radius: 14px; }
+    .eng { font-weight: 500; line-height: 1.6; color: #1f3a5f; }
+    .por { background: #eef2ff; margin-top: 10px; padding: 10px; border-radius: 12px; color: #1e466e; font-style: normal; font-size: 0.9rem; border-left: 3px solid #2c7da0; }
+    .keyword { font-weight: 700; color: #c4450c; background: #fff4e6; padding: 0 4px; border-radius: 4px; }
+
+    /* QUIZ CONTAINER */
+    .quiz-container { background: white; border-radius: 24px; box-shadow: 0 12px 28px rgba(0,0,0,0.1); overflow: hidden; margin-top: 10px; }
+    .progress-container { background: #f8fafc; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 5px; flex-grow: 1; margin: 0 12px; overflow: hidden; }
+    .progress { height: 100%; background: linear-gradient(90deg, #2c7da0, #48bb78); width: 0%; transition: width 0.3s; }
+    .question-count { font-weight: 700; color: #2d3748; }
+    .question-container { padding: 20px 28px; }
+    .question-text { font-weight: 800; margin-bottom: 20px; font-size: 1.2rem; color: #1e466e; background: #f0f9ff; padding: 10px 14px; border-radius: 20px; }
+    .option { margin: 12px 0; padding: 12px 16px; background: #f9f9ff; border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; }
+    .option:hover { background: #eef2ff; border-color: #90cdf4; transform: translateX(6px); }
+    .option input { margin-right: 14px; transform: scale(1.1); accent-color: #2c7da0; }
+    .option.correct { background: #d1fae5; border-color: #48bb78; color: #14532d; }
+    .option.incorrect { background: #ffe4e2; border-color: #fda4af; color: #991b1b; }
+    .feedback { padding: 12px 18px; border-radius: 16px; margin: 16px 0; display: none; font-weight: 500; }
+    .feedback.correct { background: #d4edda; border-left: 6px solid #2ecc71; color: #155724; }
+    .feedback.incorrect { background: #f8d7da; border-left: 6px solid #e74c3c; color: #721c24; }
+    .explanation { background: #f1f9fe; padding: 12px 18px; border-radius: 16px; margin-top: 12px; border-left: 5px solid #3498db; display: none; font-size: 0.95rem; }
+    .buttons { display: flex; justify-content: space-between; padding: 16px 28px; border-top: 1px solid #e2e8f0; }
+    button { padding: 10px 22px; background: #2c7da0; color: white; border: none; border-radius: 40px; cursor: pointer; font-weight: 700; transition: 0.15s; }
+    button:hover { background: #1e5a77; transform: translateY(-2px); }
+    button:disabled { background: #b9c8dc; cursor: not-allowed; transform: none; }
+    #restart-btn { background: #48bb78; }
+    .results { text-align: center; padding: 32px 20px; display: none; background: white; border-radius: 28px; }
+    .score { font-size: 1.8rem; margin: 20px 0; font-weight: 800; color: #1e466e; }
+    .circle-chart { width: 170px; margin: 0 auto; }
+    .circle-bg { fill: none; stroke: #e2e8f0; stroke-width: 3.8; }
+    .circle { fill: none; stroke-width: 2.8; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 0.6s ease; }
+    footer { margin-top: 30px; text-align: center; color: #2c5282; font-size: 0.85rem; }
+    footer a { color: #1e466e; font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 700px) { .buttons { flex-direction: column; gap: 10px; } button { width: 100%; } .ielts-tips-panel { flex-direction: column; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎧 IELTS Listening Simulation • Gen. Dan Caine • First Job</h1>
+    <p class="description">Listen to the story about General Dan Caine's first job. Answer 20 multiple-choice questions.</p>
+  </header>
+
+  <!-- VIDEO SECTION (smaller) with VMI description -->
+  <div class="audio-section">
+    <p>🎬 <strong>LISTENING VIDEO</strong> — Chief of Staff Gen. Dan Caine</p>
+    <video controls width="100%">
+      <source src="Chiefs of Staff Gen. Dan Caine - how he got his first job here.mp4" type="video/mp4">
+      Your browser does not support the video element.
+    </video>
+    <div class="vmi-info">
+      <strong>🏛️ About VMI (Virginia Military Institute)</strong><br>
+      The Virginia Military Institute (VMI) is a public senior military college in Lexington, Virginia, founded in 1839. It is the oldest public senior military college in the United States and is often referred to as the <strong>"West Point of the South"</strong> due to its high production of Army generals.
+      <br><br>
+      <strong>VMI – Quick Facts:</strong><br>
+      • <strong>Type:</strong> Public senior military college.<br>
+      • <strong>Location:</strong> Lexington, Virginia.<br>
+      • <strong>Student Body:</strong> Enrolls only cadets who pursue bachelor’s degrees in 14 disciplines.<br>
+      • <strong>Military Structure:</strong> All cadets must participate in ROTC programs for the Army, Navy, Marine Corps, Air Force, Space Force, or Coast Guard.<br>
+      • <strong>Outcome:</strong> Approximately 65% of graduates enter the military upon graduation, with many receiving commissions as officers in the U.S. Army.<br>
+      • Unlike federal service academies, VMI is state-supported and allows cadets the flexibility to pursue civilian careers or accept commissions in the active or reserve components of the U.S. military branches. The institute maintains a strict military discipline and a spartan living environment designed to produce citizen-soldiers educated for both civilian life and military service.
+      <br><br>
+      🔗 <a href="https://www.vmi.edu/" target="_blank">Visit the official VMI website →</a>
+    </div>
+  </div>
+
+  <!-- TRANSCRIPT BUTTON + bilingual text (exactly like 1.png layout) -->
+  <button id="toggle-reading" class="toggle-reading" aria-expanded="false">📄 Show Full Transcript + Tradução em Português</button>
+  <div class="reading-text" id="reading-text">
+    <h2>📝 Complete Transcript + Tradução em Português</h2>
+    
+    <div class="speaker-block">
+      <div class="eng"><strong>🎤 RECORDING:</strong><br>
+      (0:00) A quick story, after graduating from VMI,<br>
+      (0:05) my dad was a student up here at this great institution<br>
+      (0:08) and I came up here to live.<br>
+      (0:10) In the early days of my professional life,<br>
+      (0:15) me with my one page resume, a pair of khakis,<br>
+      (0:20) a red power tie and a blue blazer,<br>
+      (0:22) believed ideologically that I could solve<br>
+      (0:26) the global economic crisis right on High Street<br>
+      (0:29) down here in Carlisle.<br>
+      (0:31) So if you'll hang with me, imagine young Dan Cain<br>
+      (0:34) walking to all of the banks<br>
+      (0:36) with my very average economics degree<br>
+      (0:39) and sliding my one page resume slowly across the table<br>
+      (0:44) to that bank manager,<br>
+      (0:46) convinced that I could solve their problems<br>
+      (0:48) and I could not get hired as a bank teller in Carlisle.<br>
+      (0:53) About 20 minutes later, my tie's undone,<br>
+      (0:58) I'm walking dejectedly down High Street<br>
+      (1:00) and there's a help wanted sign,<br>
+      (1:03) had a place called Fast Eddie's Billiard Parlor and Saloon.<br>
+      (1:06) And I walked in and a gentleman named Dick Phelan<br>
+      (1:10) took grace upon me and before I could explain who I was,<br>
+      (1:14) he said, you're hired.<br>
+      (1:15) And I said, what do you want me to do, sir?<br>
+      (1:16) He says, you're gonna be a bartender.<br>
+      (1:18) And I said, I don't know how to make any drinks.<br>
+      (1:21) And he says, you'll figure it out.<br>
+      (1:22) So I ended up working at Fast Eddie's<br>
+      (1:26) and then ultimately the Gingerbread Man down here,<br>
+      (1:30) raise your hand if you're a local<br>
+      (1:31) and you understand the G-Man.<br>
+      (1:32) I ran the G-Man earlier in my life,<br>
+      (1:35) which was my first business and entrepreneur experience,<br>
+      (1:39) which was great.
+      </div>
+      <div class="por"><strong>🇧🇷 Português:</strong><br>
+      <strong>GRAVAÇÃO:</strong><br>
+      (0:00) Uma história rápida, depois de me formar no VMI,<br>
+      (0:05) meu pai era estudante aqui nesta grande instituição<br>
+      (0:08) e eu vim para cá para morar.<br>
+      (0:10) No início da minha vida profissional,<br>
+      (0:15) eu com meu currículo de uma página, uma calça cáqui,<br>
+      (0:20) uma gravata vermelha de poder e um blazer azul,<br>
+      (0:22) acreditava ideologicamente que poderia resolver<br>
+      (0:26) a crise econômica global bem na High Street<br>
+      (0:29) aqui em Carlisle.<br>
+      (0:31) Então, se você me acompanhar, imagine o jovem Dan Cain<br>
+      (0:34) indo a todos os bancos<br>
+      (0:36) com meu diploma de economia bem mediano<br>
+      (0:39) e deslizando meu currículo de uma página lentamente sobre a mesa<br>
+      (0:44) para o gerente do banco,<br>
+      (0:46) convencido de que poderia resolver os problemas deles<br>
+      (0:48) e eu não consegui ser contratado como caixa de banco em Carlisle.<br>
+      (0:53) Cerca de 20 minutos depois, minha gravata desfeita,<br>
+      (0:58) estou andando abatido pela High Street<br>
+      (1:00) e há uma placa de 'ajuda-se',<br>
+      (1:03) tinha um lugar chamado Fast Eddie's Billiard Parlor and Saloon.<br>
+      (1:06) E entrei e um cavalheiro chamado Dick Phelan<br>
+      (1:10) teve compaixão de mim e antes que eu pudesse explicar quem era,<br>
+      (1:14) ele disse: você está contratado.<br>
+      (1:15) E eu disse: o que o senhor quer que eu faça, senhor?<br>
+      (1:16) Ele diz: você vai ser bartender.<br>
+      (1:18) E eu disse: não sei fazer nenhuma bebida.<br>
+      (1:21) E ele diz: você vai descobrir.<br>
+      (1:22) Então acabei trabalhando no Fast Eddie's<br>
+      (1:26) e depois no Gingerbread Man aqui,<br>
+      (1:30) levante a mão se você é local<br>
+      (1:31) e entende o G-Man.<br>
+      (1:32) Eu gerenciei o G-Man no início da minha vida,<br>
+      (1:35) que foi minha primeira experiência como empresário,<br>
+      (1:39) que foi ótima.
+      </div>
+    </div>
+    <p style="margin-top:12px;">🎧 IELTS tip: Listen for specific details, places, time, feelings, and key events.</p>
+  </div>
+
+  <!-- QUIZ CONTAINER 20 questions -->
+  <div class="quiz-container">
+    <div class="progress-container">
+      <div class="question-count">Question <span id="current">1</span> of <span id="total">20</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress" id="progress"></div></div>
+    </div>
+    <div class="question-container">
+      <div class="question-text" id="question"></div>
+      <div class="options-container" id="options"></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+    <div class="buttons">
+      <button id="prev-btn" disabled>◀ Previous</button>
+      <button id="next-btn">Next ▶</button>
+    </div>
+    <div class="results" id="results">
+      <h2>🎯 IELTS Listening Practice Completed!</h2>
+      <svg class="circle-chart" viewBox="0 0 36 36" width="170" height="170">
+        <circle class="circle-bg" cx="18" cy="18" r="16"></circle>
+        <circle class="circle" cx="18" cy="18" r="16" stroke="#2c7da0" stroke-dasharray="0,100"></circle>
+        <g class="circle-chart-text"><text x="18" y="20.5" text-anchor="middle" font-size="8" fill="#2c7da0">0%</text></g>
+      </svg>
+      <div class="score" id="final-score">Score: 0/20</div>
+      <button id="restart-btn">⟳ Restart Practice</button>
+    </div>
+  </div>
+
+  <footer>
+    Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+    <span class="copyright">© English VClass • Edson D'Aguiar</span>
+    • WhatsApp ➡️<a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+  </footer>
+</div>
+
+<script>
+  // 20 QUESTIONS based on the transcript (bilingual explanations)
+  const quizData = [
+    { q: "1. What did Dan Caine do right after graduating from VMI?", opts: ["A - Started working at a bank", "B - Came to live with his dad", "C - Became a bartender"], ans: "B", exp: "🇬🇧 Transcript: 'after graduating from VMI, my dad was a student ... and I came up here to live.' <br> 🇧🇷 Transcrição: 'depois de me formar no VMI, meu pai era estudante ... e eu vim para cá para morar.'" },
+    { q: "2. What did young Dan Caine carry with him when looking for a job?", opts: ["A - A one page resume, khakis, red tie, blue blazer", "B - A briefcase and a suit", "C - A laptop and a degree"], ans: "A", exp: "🇬🇧 Transcript: 'me with my one page resume, a pair of khakis, a red power tie and a blue blazer.' <br> 🇧🇷 Transcrição: 'eu com meu currículo de uma página, uma calça cáqui, uma gravata vermelha de poder e um blazer azul.'" },
+    { q: "3. What did Dan Caine believe he could solve on High Street?", opts: ["A - Local unemployment", "B - The global economic crisis", "C - The banking system"], ans: "B", exp: "🇬🇧 Transcript: 'believed ideologically that I could solve the global economic crisis right on High Street.' <br> 🇧🇷 Transcrição: 'acreditava ideologicamente que poderia resolver a crise econômica global bem na High Street.'" },
+    { q: "4. Where did Dan Caine try to get a job first?", opts: ["A - Fast Eddie's", "B - The Gingerbread Man", "C - Banks in Carlisle"], ans: "C", exp: "🇬🇧 Transcript: 'walking to all of the banks ... and I could not get hired as a bank teller in Carlisle.' <br> 🇧🇷 Transcrição: 'indo a todos os bancos ... e eu não consegui ser contratado como caixa de banco em Carlisle.'" },
+    { q: "5. What degree did Dan Caine have?", opts: ["A - Economics degree", "B - Business degree", "C - History degree"], ans: "A", exp: "🇬🇧 Transcript: 'with my very average economics degree.' <br> 🇧🇷 Transcrição: 'com meu diploma de economia bem mediano.'" },
+    { q: "6. What job did he apply for at the bank?", opts: ["A - Bank manager", "B - Bank teller", "C - Loan officer"], ans: "B", exp: "🇬🇧 Transcript: 'could not get hired as a bank teller in Carlisle.' <br> 🇧🇷 Transcrição: 'não consegui ser contratado como caixa de banco em Carlisle.'" },
+    { q: "7. How long after leaving the bank did he see the help wanted sign?", opts: ["A - 10 minutes", "B - 20 minutes", "C - 30 minutes"], ans: "B", exp: "🇬🇧 Transcript: 'About 20 minutes later, my tie's undone, I'm walking dejectedly down High Street.' <br> 🇧🇷 Transcrição: 'Cerca de 20 minutos depois, minha gravata desfeita, estou andando abatido pela High Street.'" },
+    { q: "8. What was the name of the place with the help wanted sign?", opts: ["A - Gingerbread Man", "B - Fast Eddie's Billiard Parlor and Saloon", "C - High Street Tavern"], ans: "B", exp: "🇬🇧 Transcript: 'there's a help wanted sign, had a place called Fast Eddie's Billiard Parlor and Saloon.' <br> 🇧🇷 Transcrição: 'há uma placa de 'ajuda-se', tinha um lugar chamado Fast Eddie's Billiard Parlor and Saloon.'" },
+    { q: "9. Who hired Dan Caine at Fast Eddie's?", opts: ["A - A bank manager", "B - Dick Phelan", "C - The owner of G-Man"], ans: "B", exp: "🇬🇧 Transcript: 'a gentleman named Dick Phelan took grace upon me and ... you're hired.' <br> 🇧🇷 Transcrição: 'um cavalheiro chamado Dick Phelan teve compaixão de mim e ... você está contratado.'" },
+    { q: "10. What job was Dan offered at Fast Eddie's?", opts: ["A - Waiter", "B - Bartender", "C - Bouncer"], ans: "B", exp: "🇬🇧 Transcript: 'He says, you're gonna be a bartender.' <br> 🇧🇷 Transcrição: 'Ele diz: você vai ser bartender.'" },
+    { q: "11. How did Dan respond when offered the bartender job?", opts: ["A - I don't know how to make any drinks", "B - I'll do my best", "C - I need training"], ans: "A", exp: "🇬🇧 Transcript: 'And I said, I don't know how to make any drinks.' <br> 🇧🇷 Transcrição: 'E eu disse: não sei fazer nenhuma bebida.'" },
+    { q: "12. What did Dick Phelan say when Dan said he didn't know drinks?", opts: ["A - I'll teach you", "B - You'll figure it out", "C - That's a problem"], ans: "B", exp: "🇬🇧 Transcript: 'And he says, you'll figure it out.' <br> 🇧🇷 Transcrição: 'E ele diz: você vai descobrir.'" },
+    { q: "13. Which other place did Dan work at after Fast Eddie's?", opts: ["A - The G-Man", "B - The Gingerbread Man", "C - High Street Bank"], ans: "B", exp: "🇬🇧 Transcript: 'I ended up working at Fast Eddie's and then ultimately the Gingerbread Man down here.' <br> 🇧🇷 Transcrição: 'Então acabei trabalhando no Fast Eddie's e depois no Gingerbread Man aqui.'" },
+    { q: "14. What does 'G-Man' refer to in the talk?", opts: ["A - Gingerbread Man", "B - Government Man", "C - General Manager"], ans: "A", exp: "🇬🇧 Transcript: 'the Gingerbread Man down here, raise your hand if you're a local and you understand the G-Man.' <br> 🇧🇷 Transcrição: 'o Gingerbread Man aqui, levante a mão se você é local e entende o G-Man.'" },
+    { q: "15. What was Dan Caine's first business and entrepreneur experience?", opts: ["A - Running Fast Eddie's", "B - Running the G-Man", "C - Working at a bank"], ans: "B", exp: "🇬🇧 Transcript: 'I ran the G-Man earlier in my life, which was my first business and entrepreneur experience.' <br> 🇧🇷 Transcrição: 'Eu gerenciei o G-Man no início da minha vida, que foi minha primeira experiência como empresário.'" },
+    { q: "16. How did Dan describe his tie after the bank rejections?", opts: ["A - It was undone", "B - It was lost", "C - It was too tight"], ans: "A", exp: "🇬🇧 Transcript: 'my tie's undone' <br> 🇧🇷 Transcrição: 'minha gravata desfeita.'" },
+    { q: "17. What was Dan's emotional state after the bank visits?", opts: ["A - Confident", "B - Dejected", "C - Angry"], ans: "B", exp: "🇬🇧 Transcript: 'walking dejectedly down High Street' <br> 🇧🇷 Transcrição: 'andando abatido pela High Street.'" },
+    { q: "18. Where did Dan Caine's dad study?", opts: ["A - VMI", "B - The same institution (VMI)", "C - Carlisle College"], ans: "B", exp: "🇬🇧 Transcript: 'my dad was a student up here at this great institution (VMI)' <br> 🇧🇷 Transcrição: 'meu pai era estudante aqui nesta grande instituição (VMI)'." },
+    { q: "19. What did Dan say about his economics degree?", opts: ["A - Excellent", "B - Very average", "C - Useless"], ans: "B", exp: "🇬🇧 Transcript: 'with my very average economics degree.' <br> 🇧🇷 Transcrição: 'com meu diploma de economia bem mediano.'" },
+    { q: "20. What was Dan's overall view of his experience at the G-Man?", opts: ["A - Difficult", "B - Great", "C - Boring"], ans: "B", exp: "🇬🇧 Transcript: 'which was my first business and entrepreneur experience, which was great.' <br> 🇧🇷 Transcrição: 'que foi minha primeira experiência como empresário, que foi ótima.'" }
+  ];
+
+  // DOM elements
+  const questionEl = document.getElementById('question');
+  const optionsEl = document.getElementById('options');
+  const feedbackEl = document.getElementById('feedback');
+  const explanationEl = document.getElementById('explanation');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const restartBtn = document.getElementById('restart-btn');
+  const resultsDiv = document.getElementById('results');
+  const progressFill = document.getElementById('progress');
+  const currentSpan = document.getElementById('current');
+  const totalSpan = document.getElementById('total');
+  const finalScoreSpan = document.getElementById('final-score');
+  const circleSvg = document.querySelector('.circle');
+  const circleText = document.querySelector('.circle-chart-text text');
+  const readingDiv = document.getElementById('reading-text');
+  const toggleReadingBtn = document.getElementById('toggle-reading');
+
+  let currentQuestion = 0, score = 0;
+  let userAnswers = new Array(quizData.length).fill(null);
+
+  function updateProgressBar() { progressFill.style.width = `${((currentQuestion+1)/quizData.length)*100}%`; }
+  function showFeedbackForCurrent() {
+    const selected = userAnswers[currentQuestion];
+    if (!selected) return;
+    const isCorrect = (selected === quizData[currentQuestion].ans);
+    feedbackEl.textContent = isCorrect ? '✓ Correct! Good listening.' : '✗ Not quite. Listen again or check the transcript.';
+    feedbackEl.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+    feedbackEl.style.display = 'block';
+    explanationEl.innerHTML = `<strong>📌 Explanation / Explicação:</strong><br> ${quizData[currentQuestion].exp}`;
+    explanationEl.style.display = 'block';
+  }
+
+  function renderQuestion() {
+    const q = quizData[currentQuestion];
+    currentSpan.textContent = currentQuestion+1;
+    questionEl.textContent = q.q;
+    optionsEl.innerHTML = '';
+    const saved = userAnswers[currentQuestion];
+    q.opts.forEach((opt, idx) => {
+      const optLetter = opt.charAt(0);
+      const div = document.createElement('div'); div.className = 'option';
+      if (saved !== null) { if (optLetter === q.ans) div.classList.add('correct'); else if (optLetter === saved && saved !== q.ans) div.classList.add('incorrect'); }
+      const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'answer'; radio.value = optLetter; radio.id = `opt_${currentQuestion}_${idx}`;
+      if (saved !== null) radio.disabled = true; if (saved === optLetter) radio.checked = true;
+      const label = document.createElement('label'); label.htmlFor = radio.id; label.textContent = ` ${opt}`;
+      div.appendChild(radio); div.appendChild(label);
+      if (saved === null) radio.addEventListener('change', (e) => { if(e.target.checked){ userAnswers[currentQuestion] = optLetter; if(optLetter === q.ans) score++; renderQuestion(); updateNavButtons(); } });
+      optionsEl.appendChild(div);
+    });
+    if (saved !== null) showFeedbackForCurrent(); else { feedbackEl.style.display = 'none'; explanationEl.style.display = 'none'; }
+    updateNavButtons(); updateProgressBar();
+  }
+
+  function updateNavButtons() {
+    prevBtn.disabled = (currentQuestion === 0);
+    const isAnswered = (userAnswers[currentQuestion] !== null);
+    if (currentQuestion === quizData.length-1) {
+      nextBtn.textContent = 'Finish';
+      if (isAnswered) { nextBtn.removeEventListener('click', finishQuiz); nextBtn.addEventListener('click', finishQuiz, { once: true }); }
+      else nextBtn.removeEventListener('click', finishQuiz);
+    } else { nextBtn.textContent = 'Next'; nextBtn.removeEventListener('click', finishQuiz); }
+    nextBtn.disabled = !isAnswered;
+  }
+
+  function showNext() { if (currentQuestion < quizData.length-1) { currentQuestion++; renderQuestion(); } }
+  function showPrev() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } }
+  function finishQuiz() {
+    document.querySelector('.question-container').style.display = 'none';
+    document.querySelector('.buttons').style.display = 'none';
+    resultsDiv.style.display = 'block';
+    const percent = (score/quizData.length)*100;
+    finalScoreSpan.textContent = `Score: ${score}/${quizData.length}`;
+    circleSvg?.setAttribute('stroke-dasharray', `${percent}, 100`);
+    if(circleText) circleText.textContent = `${Math.round(percent)}%`;
+    if(percent<50) circleSvg?.setAttribute('stroke','#e74c3c');
+    else if(percent<80) circleSvg?.setAttribute('stroke','#f39c12');
+    else circleSvg?.setAttribute('stroke','#2ecc71');
+  }
+  function restartQuiz() {
+    currentQuestion = 0; score = 0; userAnswers.fill(null);
+    document.querySelector('.question-container').style.display = 'block';
+    document.querySelector('.buttons').style.display = 'flex';
+    resultsDiv.style.display = 'none';
+    nextBtn.removeEventListener('click', finishQuiz);
+    renderQuestion();
+  }
+
+  prevBtn.addEventListener('click', showPrev);
+  nextBtn.addEventListener('click', () => { if(currentQuestion === quizData.length-1 && userAnswers[currentQuestion] !== null) finishQuiz(); else showNext(); });
+  restartBtn.addEventListener('click', restartQuiz);
+  toggleReadingBtn.addEventListener('click', () => { readingDiv.classList.toggle('show'); toggleReadingBtn.textContent = readingDiv.classList.contains('show') ? '📖 Hide Transcript + Tradução' : '📄 Show Full Transcript + Tradução em Português'; });
+  totalSpan.textContent = quizData.length;
+  renderQuestion();
+  readingDiv.classList.remove('show');
+</script>
+</body>
+</html>
